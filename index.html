@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پرونده‌های نیمه‌شب</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#14232b;color:#d9d3c3;font:17px/1.9 Vazirmatn,Tahoma,sans-serif}
+main{max-width:34rem;margin:auto;padding:1rem 1rem 3rem}
+h1{font-size:2rem;color:#c49a45}
+.file{background:#d9d3c3;color:#1d2a30;padding:1rem 1.2rem;margin:1rem 0;border-top:8px solid #c49a45}
+button{display:block;width:100%;margin:.5rem 0;padding:.7rem 1rem;font:inherit;text-align:start;background:transparent;color:inherit;border:2px solid #c49a45}
+#lang{width:auto;margin-inline-start:auto;padding:.2rem .9rem}
+button:disabled{opacity:.55}
+button.right{opacity:1;background:#c49a45;color:#1d2a30}
+button.wrong{opacity:1;background:#8e2f2a;color:#fff}
+#timer{font-weight:800}
+</style>
+</head>
+<body>
+<main><button id="lang"></button><div id="app"></div></main>
+<script>
+const T={
+fa:{title:"پرونده‌های نیمه‌شب",intro:"سرنخ‌ها را بخوانید و معما را حل کنید. سه پرونده منتظر شماست.",go:"باز کردن پرونده‌ی اول",file:"پرونده‌ی",time:"ثانیه‌های باقی‌مانده:",ok:"درست بود.",no:"این نبود. سرنخ‌ها را دوباره بررسی کنید.",late:"وقت تمام شد.",retry:"تلاش دوباره",next:"پرونده‌ی بعد",result:"دیدن نتیجه",end:"پایان تحقیق",score:"پرونده‌های حل‌شده:",again:"شروع دوباره",switch:"English",
+cases:[
+["کلیدِ روی میز","دفتر کاری قدیمی در نیمه‌شب: یک فنجان چای سرد، بلیت قطار پاره، تقویمی علامت‌خورده و یک کلید برنجی.",["لکه‌ی خشک زیر فنجان نشان می‌دهد ساعت‌ها قبل جابه‌جا شده است.","بلیت قطار برای ساعت ۲۳:۱۵ است، ولی ساعت دیواری دفترِ کناری روی ۲۳:۱۰ ایستاده است.","روی کلید برنجی گریس سیاه هست، در حالی که قفل دفتر تمیز است.","دفتر ثبت ساختمان: دیشب فقط تعمیرکار آسانسور با گریس سیاه کار کرده است."],"چه کسی دیشب بدون اجازه وارد دفتر شده است؟",["نگهبان شیفت شب","منشی دفتر","تعمیرکار آسانسور"],"تنها کسی که دیشب با گریس سیاه کار کرده، تعمیرکار آسانسور است."],
+["آخرین پیام در ایستگاه","سکوی مه‌آلود ایستگاهی کوچک: یک چمدان باز، ساعت جیبی ازکارافتاده و یک یادداشت تاشده.",["یادداشت: «قطار تأخیر دارد؛ تا زنگ آخر صبر می‌کنم.»","زنگ آخر ساعت ۰۰:۱۵ زده می‌شود و چراغ‌های سکو ۰۰:۲۰ خاموش می‌شوند.","رد پای خیس تا پله‌ی سوم می‌رود و به سمت خروجی اضطراری می‌پیچد.","گزارش نگهبان: هنگام خاموش کردن چراغ‌ها سکو خالی بود."],"مسافر چه زمانی از سکو دور شد؟",["پیش از ۰۰:۲۰","حدود ۰۰:۳۵","بعد از ۰۱:۰۰"],"نگهبان ساعت ۰۰:۲۰ سکو را خالی دیده است."],
+["ساعتِ قرضی","سالن انتظار: دو صندلی چرمی، روزنامه‌ای تاشده، فندک برنزی و پاکتی مهرنشده.",["الف: «از اول عصر همین‌جا بودم و اصلاً سیگار نمی‌کشم.»","ب: «فندک مال من نیست؛ من فقط روزنامه خواندم.»","ج: «ساعت ۱۸:۰۰ رسیدم و نامه‌ای نفرستادم.»","فندک هنوز گرم است و کنارش کاغذ سوخته‌ای با حروف «…نامه» دیده می‌شود.","روی انگشتان الف خاکستر تازه و رد سنگ فندک هست."],"کدام مظنون دروغ می‌گوید؟",["مظنون الف","مظنون ب","مظنون ج"],"رد فندک و خاکستر نشان می‌دهد الف همین حالا فندک زده و کاغذ را سوزانده است."]]},
+en:{title:"Midnight Files",intro:"Read the clues and solve the mystery. Three cases are waiting.",go:"Open the first case",file:"Case",time:"Seconds left:",ok:"Correct.",no:"Not this one. Check the clues again.",late:"Time is up.",retry:"Try again",next:"Next case",result:"See results",end:"Investigation closed",score:"Cases solved:",again:"Play again",switch:"فارسی",
+cases:[
+["The Key on the Desk","An old office at midnight: a cold cup of tea, a torn train ticket, a marked calendar and a brass key.",["A dried stain under the cup shows it was moved hours ago.","The train ticket is for 23:15, but the clock next door stopped at 23:10.","There is black grease on the brass key, yet the office lock is clean.","Building log: only the lift technician worked with black grease last night."],"Who entered the office without permission last night?",["Night guard","Office secretary","Lift technician"],"Only the lift technician worked with black grease last night."],
+["Last Message at the Station","A foggy platform at a small station: an open suitcase, a broken pocket watch and a folded note.",["The note: “The train is late. I will wait until the last bell.”","The last bell rings at 00:15 and the platform lights go out at 00:20.","Wet footprints reach the third step, then turn to the emergency exit.","Guard’s report: the platform was empty when the lights went out."],"When did the traveller leave the platform?",["Before 00:20","Around 00:35","After 01:00"],"The guard saw an empty platform at 00:20."],
+["The Borrowed Hour","A waiting room: two leather chairs, a folded newspaper, a bronze lighter and an unsealed envelope.",["A: “I have been here all evening and I never smoke.”","B: “The lighter isn’t mine. I only read the paper.”","C: “I arrived at 18:00 and sent no letter.”","The lighter is still warm, beside burnt paper reading “…letter”.","A has fresh ash and lighter flint marks on their fingers."],"Which suspect is lying?",["Suspect A","Suspect B","Suspect C"],"The ash and flint marks show A just used the lighter to burn the paper."]]}
+};
+const answers=[2,0,0],limits=[0,90,60];
+let lang="fa",screen="start",i=0,score=0,chosen=null,end=0,tick;
+const $=id=>document.getElementById(id);
+const num=n=>n.toLocaleString(lang==="fa"?"fa-IR":"en-AU");
+function open(){screen="case";chosen=null;end=Date.now()+limits[i]*1000;render()}
+function pick(n){chosen=n;if(n===answers[i])score++;render()}
+function render(){
+  clearInterval(tick);
+  const t=T[lang],app=$("app");
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==="fa"?"rtl":"ltr";
+  document.title=t.title;
+  $("lang").textContent=t.switch;
+  if(screen==="start"){
+    app.innerHTML=`<h1>${t.title}</h1><div class="file">${t.intro}</div><button id="go">${t.go}</button>`;
+    $("go").onclick=()=>{i=0;score=0;open()};
+    return;
+  }
+  if(screen==="end"){
+    app.innerHTML=`<h1>${t.end}</h1><div class="file">${t.score} ${num(score)} / ${num(3)}</div><button id="go">${t.again}</button>`;
+    $("go").onclick=()=>{screen="start";render()};
+    return;
+  }
+  const [name,scene,clues,q,options,why]=t.cases[i];
+  app.innerHTML=`<h2>${t.file} ${num(i+1)}: ${name}</h2><div id="timer"></div><div class="file">${scene}<ol>${clues.map(c=>`<li>${c}</li>`).join("")}</ol></div><p><b>${q}</b></p><div id="opts"></div>`;
+  options.forEach((text,n)=>{
+    const b=document.createElement("button");
+    b.textContent=text;
+    b.onclick=()=>pick(n);
+    if(chosen!==null){
+      b.disabled=true;
+      if(n===chosen)b.className=n===answers[i]?"right":"wrong";
+    }
+    $("opts").append(b);
+  });
+  if(chosen===null){
+    if(limits[i]){
+      const update=()=>{
+        const left=Math.max(0,Math.ceil((end-Date.now())/1000));
+        $("timer").textContent=t.time+" "+num(left);
+        if(!left)pick(-1);
+      };
+      tick=setInterval(update,250);update();
+    }
+    return;
+  }
+  const ok=chosen===answers[i];
+  app.insertAdjacentHTML("beforeend",`<div class="file">${ok?t.ok+" "+why:chosen<0?t.late:t.no}</div>${ok?"":`<button id="retry">${t.retry}</button>`}<button id="next">${i<2?t.next:t.result}</button>`);
+  if(!ok)$("retry").onclick=open;
+  $("next").onclick=()=>{if(i<2){i++;open()}else{screen="end";render()}};
+}
+$("lang").onclick=()=>{lang=lang==="fa"?"en":"fa";render()};
+render();
+</script>
+</body>
+</html>
